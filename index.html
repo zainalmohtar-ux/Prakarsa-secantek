@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>SECHANTEK IGNITE 2026 | Sistem Pemantauan & Eviden SK Seri Chantek</title>
+
+    <!-- PWA Meta Tags untuk Sokongan Penuh iOS & Android -->
+    <meta name="application-name" content="SECHANTEK IGNITE">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SECHANTEK 26">
+    <link id="dynamicManifest" rel="manifest" href="">
+    <link id="appleTouchIcon" rel="apple-touch-icon" href="">
+
+    <!-- Tailwind CSS & Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --brand-primary: #0f172a;
+            --brand-secondary: #1e3a8a;
+            --brand-accent: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        h1, h2, h3, .font-heading {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        .brand-bg-primary {
+            background-color: var(--brand-primary);
+        }
+
+        .brand-gradient-header {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+        }
+
+        .brand-text-primary {
+            color: var(--brand-primary);
+        }
+
+        /* Tema Gelap */
+        body.theme-dark {
+            background-color: #020617;
+            color: #f1f5f9;
+        }
+        body.theme-dark .bg-white {
+            background-color: #0f172a !important;
+            border-color: #1e293b !important;
+            color: #f1f5f9 !important;
+        }
+        body.theme-dark .bg-slate-50 {
+            background-color: #1e293b !important;
+            color: #e2e8f0 !important;
+        }
+        body.theme-dark .text-slate-800,
+        body.theme-dark .text-slate-900,
+        body.theme-dark .text-slate-700 {
+            color: #f1f5f9 !important;
+        }
+        body.theme-dark .text-slate-600,
+        body.theme-dark .text-slate-500 {
+            color: #94a3b8 !important;
+        }
+        body.theme-dark input,
+        body.theme-dark select,
+        body.theme-dark textarea {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+            color: #f8fafc !important;
+        }
+
+        /* Gaya Cetakan Rasmi Laporan OPR */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #oprPrintSheet, #oprPrintSheet * {
+                visibility: visible;
+            }
+            #oprPrintSheet {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 12mm;
+                box-shadow: none !important;
+                border: none !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- ================= HEADER UTAMA ================= -->
+    <header class="brand-gradient-header text-white shadow-lg sticky top-0 z-30 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Lencana & Identiti Sekolah -->
+            <div class="flex items-center gap-3.5">
+                <div id="headerBadgeWrapper" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/10 p-1.5 flex items-center justify-center border border-white/20 shadow-inner shrink-0">
+                    <!-- Lencana SVG Rasmi SK Seri Chantek dijana melalui JS -->
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="headerSchoolCodeBadge" class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10px] font-black tracking-wider uppercase">JBA0010</span>
+                        <span id="headerSchoolName" class="text-xs sm:text-sm font-bold text-amber-200 tracking-wide uppercase">SK SERI CHANTEK</span>
+                    </div>
+                    <h1 id="headerMainTitle" class="text-base sm:text-xl font-extrabold tracking-tight leading-tight">SECHANTEK IGNITE 2026</h1>
+                    <p id="headerSubtitle" class="text-[11px] sm:text-xs text-slate-200/90 hidden sm:block">Cetusan Inovasi, Ledakan Kecemerlangan &bull; Program Reformasi Sekolah Madani</p>
+                </div>
+            </div>
+
+            <!-- Kawalan Pantas: Drive, PWA, Dwi-Mod -->
+            <div class="flex flex-wrap items-center gap-2">
+                <a id="headerDriveLink" href="https://drive.google.com/drive/folders/1W-vColHujFjaO68xixReFXxbZWdtEWbY?usp=sharing" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition">
+                    <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i>
+                    <span>Drive Utama</span>
+                </a>
+
+                <button id="btnInstallPwa" onclick="triggerPwaInstall()"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/25 transition">
+                    <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                    <span class="hidden md:inline">Pasang Aplikasi</span>
+                </button>
+
+                <span id="roleStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-white/15 text-white border border-white/25 backdrop-blur-sm">
+                    <i data-lucide="user-check" class="w-3.5 h-3.5"></i> MOD GURU
+                </span>
+
+                <button id="btnOpenAdminLogin" onclick="openAdminLoginModal()"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-sm transition">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                    <span>Pentadbir</span>
+                </button>
+
+                <button id="btnLogoutAdmin" onclick="logoutAdminMode()"
+                        class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold shadow-sm transition">
+                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                    <span>Keluar Pentadbir</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bar Navigasi Tab -->
+        <div class="bg-white border-b border-slate-200 text-slate-700">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto">
+                <button id="tabBtnDashboard" onclick="switchTab('dashboard')" class="tab-btn brand-bg-primary text-white shadow-sm px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shrink-0 transition">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Papan Pemuka
+                </button>
+                <button id="tabBtnInitiatives" onclick="switchTab('initiatives')" class="tab-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shrink-0 transition">
+                    <i data-lucide="layers" class="w-4 h-4"></i> 11 Inisiatif & Pemantauan
+                </button>
+                <button id="tabBtnEvidence" onclick="switchTab('evidence')" class="tab-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shrink-0 transition">
+                    <i data-lucide="folder-check" class="w-4 h-4"></i> Ruang Kerja Eviden
+                </button>
+                <button id="tabBtnFinance" onclick="switchTab('finance')" class="tab-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shrink-0 transition">
+                    <i data-lucide="wallet" class="w-4 h-4"></i> Kewangan (RM100k)
+                </button>
+                <button id="tabBtnOpr" onclick="switchTab('opr')" class="tab-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shrink-0 transition">
+                    <i data-lucide="printer" class="w-4 h-4"></i> Penjana Laporan OPR
+                </button>
+                <button id="tabBtnAdmin" onclick="switchTab('admin')" class="hidden tab-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shrink-0 transition">
+                    <i data-lucide="sliders" class="w-4 h-4"></i> Kawalan Induk & Tema
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= KANDUNGAN UTAMA ================= -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+
+        <!-- Banner Pemberitahuan -->
+        <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 text-xs font-semibold">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+            <span id="toastMessage">Perubahan disimpan ke awan.</span>
+        </div>
+
+        <!-- ==================== TAB 1: PAPAN PEMUKA ==================== -->
+        <section id="section-dashboard" class="tab-section space-y-6">
+            <!-- Kad KPI Utama -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Purata Kemajuan</span>
+                        <span class="p-2 rounded-xl bg-blue-50 text-blue-600"><i data-lucide="trending-up" class="w-4 h-4"></i></span>
+                    </div>
+                    <div id="kpiAvgProgress" class="text-3xl font-black text-slate-900">100%</div>
+                    <p id="kpiCompletedCount" class="text-xs text-slate-500 mt-1">11 daripada 11 inisiatif selesai</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Sasaran Kehadiran</span>
+                        <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600"><i data-lucide="users" class="w-4 h-4"></i></span>
+                    </div>
+                    <div id="kpiAttendanceTarget" class="text-3xl font-black text-emerald-600">&gt;95.0%</div>
+                    <p class="text-xs text-slate-500 mt-1">Penanda Aras Sahabat Hadir Madani</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Perbelanjaan Awan</span>
+                        <span class="p-2 rounded-xl bg-amber-50 text-amber-600"><i data-lucide="banknote" class="w-4 h-4"></i></span>
+                    </div>
+                    <div id="kpiTotalSpent" class="text-2xl sm:text-3xl font-black text-slate-900">RM 100,000.00</div>
+                    <p id="kpiTotalBudgetText" class="text-xs text-slate-500 mt-1">Daripada peruntukan RM 100,000.00 (100%)</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-500 uppercase">Audit Eviden Wajib</span>
+                        <span class="p-2 rounded-xl bg-purple-50 text-purple-600"><i data-lucide="file-check-2" class="w-4 h-4"></i></span>
+                    </div>
+                    <div id="kpiEvidenceScore" class="text-3xl font-black text-slate-900">66 / 66</div>
+                    <p id="kpiPhotoCountText" class="text-xs text-slate-500 mt-1">0 foto eviden dimuat naik</p>
+                </div>
+            </div>
+
+            <!-- Prestasi Mengikut 4 Teras & Repositori Drive -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-base font-extrabold text-slate-900">Prestasi Mengikut 4 Teras Strategik</h2>
+                            <p class="text-xs text-slate-500">Pemantauan bersepadu merentas 11 program reformasi sekolah</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">2026</span>
+                    </div>
+                    <div id="pillarProgressContainer" class="space-y-4 pt-2"></div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">
+                            <i data-lucide="cloud" class="w-3.5 h-3.5"></i> Penyimpanan Pusat Eviden
+                        </span>
+                        <h3 class="text-base font-extrabold text-slate-900">Google Drive Rasmi SECHANTEK</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Semua gambar beresolusi tinggi, video aktiviti, kertas kerja bertandatangan, dan laporan penuh hendaklah dimuat naik ke folder induk sekolah.
+                        </p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <div class="text-[11px] font-bold text-slate-500 uppercase">Pautan Folder Induk:</div>
+                        <div id="dashboardDriveUrlDisplay" class="text-xs font-mono text-blue-700 break-all">https://drive.google.com/drive/folders/1W-vColHujFjaO68xixReFXxbZWdtEWbY?usp=sharing</div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <a id="dashboardDriveBtn" href="https://drive.google.com/drive/folders/1W-vColHujFjaO68xixReFXxbZWdtEWbY?usp=sharing" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                            <i data-lucide="external-link" class="w-4 h-4"></i> Buka Google Drive
+                        </a>
+                        <button onclick="copyMasterDriveUrl()"
+                                class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+                            <i data-lucide="copy" class="w-4 h-4"></i> Salin
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Garis Masa 11 Langkah Pelaksanaan -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-base font-extrabold text-slate-900">Peta Pelaksanaan 11 Langkah (Step 01 &ndash; Step 11)</h2>
+                        <p class="text-xs text-slate-500">Klik mana-mana kad program untuk terus mengisi eviden atau mengemaskini status</p>
+                    </div>
+                </div>
+                <div id="dashboardTimelineContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: 11 INISIATIF & PEMANTAUAN ==================== -->
+        <section id="section-initiatives" class="tab-section hidden space-y-5">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5 flex-1">
+                    <div class="relative flex-1 min-w-[200px]">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input id="searchInitiativeInput" oninput="renderInitiativesList()" type="text" placeholder="Cari program, panitia, penyelaras..."
+                               class="w-full pl-10 pr-3.5 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <select id="filterPillarSelect" onchange="renderInitiativesList()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-white">
+                        <option value="ALL">Semua Teras Strategik</option>
+                        <option value="Pemerkasaan Digital & STEM">Pemerkasaan Digital & STEM</option>
+                        <option value="Kesejahteraan & Kehadiran">Kesejahteraan & Kehadiran</option>
+                        <option value="Sahsiah & Kerohanian">Sahsiah & Kerohanian</option>
+                        <option value="Intervensi & Inklusi">Intervensi & Inklusi</option>
+                    </select>
+                    <select id="filterStatusSelect" onchange="renderInitiativesList()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-white">
+                        <option value="ALL">Semua Status</option>
+                        <option value="Selesai">Selesai (100%)</option>
+                        <option value="Sedang Berjalan">Sedang Berjalan</option>
+                        <option value="Persiapan Akhir">Persiapan Akhir</option>
+                        <option value="Belum Mula">Belum Mula</option>
+                    </select>
+                </div>
+
+                <button id="btnAddInitiative" onclick="openNewInitiativeModal()"
+                        class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold shadow-sm transition">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i> Tambah Inisiatif
+                </button>
+            </div>
+
+            <div id="initiativesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ==================== TAB 3: RUANG KERJA EVIDEN ==================== -->
+        <section id="section-evidence" class="tab-section hidden space-y-5">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-base font-extrabold text-slate-900">Ruang Kerja Penyediaan & Muat Naik Eviden</h2>
+                    <p class="text-xs text-slate-500">Pilih program di bawah untuk menanda senarai semak 6 dokumen wajib, memuat naik gambar aktiviti, dan mencatat impak.</p>
+                </div>
+                <div class="w-full sm:w-80">
+                    <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Pilih Program / Inisiatif</label>
+                    <select id="evidenceProgramSelect" onchange="renderEvidenceWorkspace()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50"></select>
+                </div>
+            </div>
+
+            <div id="evidenceWorkspaceContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- ==================== TAB 4: KEWANGAN (RM100,000) ==================== -->
+        <section id="section-finance" class="tab-section hidden space-y-6">
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
+                <div class="col-span-2 lg:col-span-1 bg-slate-900 text-white rounded-2xl p-4 shadow-sm">
+                    <div class="text-[11px] font-bold text-amber-300 uppercase">Jumlah Keseluruhan</div>
+                    <div id="finTotalAll" class="text-xl font-black mt-1">RM 100,000.00</div>
+                    <div class="text-[11px] text-slate-300 mt-1">Peruntukan Rasmi Madani</div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                    <div class="text-[11px] font-bold text-slate-500 uppercase">OS42000 (Hadiah/Bantuan)</div>
+                    <div id="finOs42Total" class="text-lg font-extrabold text-amber-600 mt-1">RM 51,890.00</div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                    <div class="text-[11px] font-bold text-slate-500 uppercase">OS28000 (Bilik STEM)</div>
+                    <div id="finOs28Total" class="text-lg font-extrabold text-cyan-700 mt-1">RM 30,000.00</div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                    <div class="text-[11px] font-bold text-slate-500 uppercase">OS29000 (Kepakaran Luar)</div>
+                    <div id="finOs29Total" class="text-lg font-extrabold text-rose-700 mt-1">RM 18,110.00</div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                    <div class="text-[11px] font-bold text-slate-500 uppercase">OS21000 (Perjalanan)</div>
+                    <div id="finOs21Total" class="text-lg font-extrabold text-purple-700 mt-1">RM 0.00</div>
+                </div>
+            </div>
+
+            <!-- Kod Objek Khas (OS28000 & OS21000) -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-sm font-extrabold text-slate-900">Peruntukan Khas Infrastruktur & Operasi</h3>
+                    <span id="financeModeBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600">Mod Paparan Sahaja</span>
+                </div>
+                <div id="specialFinanceContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+
+            <!-- Jadual Pecahan Kewangan 11 Program -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-5 border-b border-slate-200">
+                    <h3 class="text-sm font-extrabold text-slate-900">Agihan & Perbelanjaan Mengikut 11 Inisiatif</h3>
+                    <p class="text-xs text-slate-500">Data bajet selaras dengan infografik kewangan SK Seri Chantek 2026</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px]">
+                                <th class="p-3.5 font-extrabold">Langkah & Program</th>
+                                <th class="p-3.5 font-extrabold">Unit / Penyelaras</th>
+                                <th class="p-3.5 font-extrabold text-right">OS42000 (RM)</th>
+                                <th class="p-3.5 font-extrabold text-right">OS29000 (RM)</th>
+                                <th class="p-3.5 font-extrabold text-right">Jumlah (RM)</th>
+                                <th class="p-3.5 font-extrabold text-right">Belanja Sebenar</th>
+                                <th class="p-3.5 font-extrabold text-right">Baki (RM)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="financeTableBody" class="divide-y divide-slate-100"></tbody>
+                        <tfoot class="bg-slate-900 text-white font-bold">
+                            <tr>
+                                <td colspan="2" class="p-3.5">JUMLAH AGIHAN 11 INISIATIF</td>
+                                <td id="finFootOs42" class="p-3.5 text-right">RM 0.00</td>
+                                <td id="finFootOs29" class="p-3.5 text-right">RM 0.00</td>
+                                <td id="finFootTotal" class="p-3.5 text-right text-amber-300">RM 0.00</td>
+                                <td id="finFootSpent" class="p-3.5 text-right text-emerald-300">RM 0.00</td>
+                                <td id="finFootBalance" class="p-3.5 text-right">RM 0.00</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: PENJANA LAPORAN OPR ==================== -->
+        <section id="section-opr" class="tab-section hidden space-y-5">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
+                <div class="flex flex-wrap items-center gap-3 flex-1">
+                    <div class="min-w-[240px] flex-1 sm:flex-initial">
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Pilih Program untuk OPR</label>
+                        <select id="oprProgramSelect" onchange="handleOprProgramChange(this.value)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50 focus:ring-2 focus:ring-blue-500 focus:outline-none"></select>
+                    </div>
+                </div>
+                <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl brand-bg-primary text-white text-xs font-extrabold shadow-sm hover:opacity-95 transition">
+                    <i data-lucide="printer" class="w-4 h-4"></i> Cetak / Simpan PDF OPR
+                </button>
+            </div>
+
+            <!-- Helaian Kertas A4 One-Page Report -->
+            <div id="oprPrintSheet" class="bg-white max-w-4xl mx-auto rounded-2xl p-6 sm:p-10 border border-slate-300 shadow-md text-slate-900">
+                <!-- Dijana secara dinamik oleh renderOprPreview() -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 6: KAWALAN INDUK & TEMA (PENTADBIR SAHAJA) ==================== -->
+        <section id="section-admin" class="tab-section hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Tetapan Maklumat Induk Sekolah -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex items-center gap-2 border-b border-slate-100 pb-3">
+                        <i data-lucide="building-2" class="w-5 h-5 text-amber-500"></i>
+                        <h3 class="text-base font-extrabold text-slate-900">Identiti Sekolah & Repositori Pusat</h3>
+                    </div>
+                    <div class="space-y-3 text-xs">
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1">Nama Sekolah</label>
+                            <input id="adminSchoolName" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-semibold">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block font-bold text-slate-600 mb-1">Kod Sekolah</label>
+                                <input id="adminSchoolCode" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-semibold">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-600 mb-1">Sasaran Kehadiran</label>
+                                <input id="adminAttendanceTarget" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-semibold">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1">Nama Program Induk</label>
+                            <input id="adminMainTitle" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-semibold">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1">Moto / Tema Rasmi</label>
+                            <input id="adminSubtitle" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-semibold">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1">Pautan Folder Utama Google Drive</label>
+                            <input id="adminMasterDrive" type="url" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-mono text-xs">
+                        </div>
+                        <button onclick="saveAdminSchoolInfo()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold transition">
+                            Simpan Maklumat Induk
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Penyesuaian Tema & Lencana -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex items-center gap-2 border-b border-slate-100 pb-3">
+                        <i data-lucide="palette" class="w-5 h-5 text-blue-600"></i>
+                        <h3 class="text-base font-extrabold text-slate-900">Tema Paparan, Lencana & Sandaran</h3>
+                    </div>
+
+                    <div class="space-y-3 text-xs">
+                        <div>
+                            <label class="block font-bold text-slate-600 mb-1.5">Palet Warna Utama</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                <button onclick="setPresetTheme('#0f172a', '#1e3a8a', '#f59e0b')" class="p-2.5 rounded-xl border border-slate-200 hover:border-slate-900 flex items-center gap-2 font-bold">
+                                    <span class="w-4 h-4 rounded-full bg-slate-900"></span> Korporat
+                                </button>
+                                <button onclick="setPresetTheme('#064e3b', '#047857', '#facc15')" class="p-2.5 rounded-xl border border-slate-200 hover:border-emerald-700 flex items-center gap-2 font-bold">
+                                    <span class="w-4 h-4 rounded-full bg-emerald-800"></span> Lencana
+                                </button>
+                                <button onclick="setPresetTheme('#4c0519', '#881337', '#fbbf24')" class="p-2.5 rounded-xl border border-slate-200 hover:border-rose-800 flex items-center gap-2 font-bold">
+                                    <span class="w-4 h-4 rounded-full bg-rose-900"></span> Marun
+                                </button>
+                                <button onclick="setPresetTheme('#2e1065', '#4c1d95', '#38bdf8')" class="p-2.5 rounded-xl border border-slate-200 hover:border-purple-800 flex items-center gap-2 font-bold">
+                                    <span class="w-4 h-4 rounded-full bg-purple-900"></span> STEM
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <div>
+                                <div class="font-bold text-slate-800">Mod Paparan Gelap (Dark Mode)</div>
+                                <div class="text-[11px] text-slate-500">Tukar latar belakang antara cerah dan gelap</div>
+                            </div>
+                            <button onclick="toggleDarkMode()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white font-bold">
+                                Tukar Mod
+                            </button>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <div class="font-bold text-slate-800">Muat Naik Lencana Tersuai (Pilihan)</div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <input type="file" accept="image/*" onchange="handleCustomLogoUpload(event)" class="text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white file:font-bold">
+                                <button onclick="resetDefaultLogo()" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold">
+                                    Guna Lencana Rasmi (1953)
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-2">
+                            <button onclick="exportBackupJson()" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold inline-flex items-center justify-center gap-1.5">
+                                <i data-lucide="download" class="w-4 h-4"></i> Eksport Sandaran JSON
+                            </button>
+                            <button onclick="resetAllFactoryData()" class="py-2.5 px-3 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold inline-flex items-center justify-center gap-1.5">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset Data Asal
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER & STATUS SYNC AWAN ================= -->
+    <footer class="bg-white border-t border-slate-200 py-4 px-4 sm:px-6 mt-10 no-print">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+            <div class="font-semibold">
+                &copy; 2026 <span class="text-slate-800 font-bold">SK Seri Chantek (JBA0010)</span> &bull; Hidup Berbakti &bull; Batu Pahat, Johor.
+            </div>
+            <div id="cloudSyncIndicator" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-bold">
+                <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                <span id="syncStatusText">Menyambung ke Pangkalan Data...</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODAL LOG MASUK PENTADBIR ================= -->
+    <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div id="modalBadgeWrapper" class="w-10 h-10"></div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-slate-900">Akses Mod Pentadbir</h3>
+                        <p class="text-[11px] text-slate-500">SK Seri Chantek (JBA0010)</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminLoginModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-600">Masukkan kata laluan pentadbir untuk membuka suntingan struktur 11 program, kewangan, dan tema paparan.</p>
+            <div>
+                <input id="adminPasswordInput" type="password" onkeydown="if(event.key==='Enter') verifyAdminLogin()" placeholder="Masukkan kata laluan..."
+                       class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-400">
+                <p id="adminLoginError" class="hidden text-xs text-rose-600 font-bold mt-1.5">Kata laluan tidak sah. Sila cuba lagi.</p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="closeAdminLoginModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
+                <button onclick="verifyAdminLogin()" class="flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold">Log Masuk</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL SUNTINGAN PROGRAM ================= -->
+    <div id="editProgramModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 space-y-4 my-8">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <span id="editModalStepBadge" class="px-2.5 py-0.5 rounded-md bg-blue-100 text-blue-800 text-[11px] font-extrabold">STEP 01</span>
+                    <h3 id="editModalTitle" class="text-base font-extrabold text-slate-900 mt-1">Kemaskini Laporan Program</h3>
+                </div>
+                <button onclick="closeEditProgramModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+                <div class="sm:col-span-2">
+                    <label class="block font-bold text-slate-600 mb-1">Nama Program / Inisiatif</label>
+                    <input id="editProgName" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-bold">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-600 mb-1">Unit / Panitia</label>
+                    <input id="editProgUnit" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-semibold">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-600 mb-1">Nama Penyelaras</label>
+                    <input id="editProgCoordinator" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-semibold">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-600 mb-1">Tarikh Pelaksanaan</label>
+                    <input id="editProgDate" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-semibold">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-600 mb-1">Status Pelaksanaan</label>
+                    <select id="editProgStatus" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-bold bg-white">
+                        <option value="Belum Mula">Belum Mula</option>
+                        <option value="Persiapan Akhir">Persiapan Akhir</option>
+                        <option value="Sedang Berjalan">Sedang Berjalan</option>
+                        <option value="Selesai">Selesai</option>
+                    </select>
+                </div>
+                <div class="sm:col-span-2">
+                    <div class="flex justify-between font-bold text-slate-600 mb-1">
+                        <span>Peratus Kemajuan</span>
+                        <span id="editProgProgressLabel" class="text-blue-700 font-extrabold">0%</span>
+                    </div>
+                    <input id="editProgProgress" type="range" min="0" max="100" step="5" oninput="document.getElementById('editProgProgressLabel').textContent = this.value + '%'" class="w-full accent-blue-600">
+                </div>
+
+                <!-- Bahagian Pentadbir Sahaja untuk Bajet & Teras -->
+                <div id="adminOnlyProgramFields" class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200">
+                    <div class="sm:col-span-3 text-[11px] font-extrabold text-amber-900 uppercase">Kawalan Pentadbir: Teras & Bajet</div>
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Teras Strategik</label>
+                        <select id="editProgPillar" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 font-semibold bg-white">
+                            <option value="Pemerkasaan Digital & STEM">Pemerkasaan Digital & STEM</option>
+                            <option value="Kesejahteraan & Kehadiran">Kesejahteraan & Kehadiran</option>
+                            <option value="Sahsiah & Kerohanian">Sahsiah & Kerohanian</option>
+                            <option value="Intervensi & Inklusi">Intervensi & Inklusi</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Peruntukan OS42000 (RM)</label>
+                        <input id="editProgOs42" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-600 mb-1">Peruntukan OS29000 (RM)</label>
+                        <input id="editProgOs29" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-600 mb-1">Perbelanjaan Sebenar (RM)</label>
+                    <input id="editProgSpent" type="number" step="0.01" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-bold">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-600 mb-1">Bilangan Kehadiran / Sasaran</label>
+                    <input id="editProgParticipants" type="text" placeholder="Cth: 245 / 250 Murid" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-semibold">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block font-bold text-slate-600 mb-1">Objektif Teras</label>
+                    <textarea id="editProgObjective" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-medium"></textarea>
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block font-bold text-slate-600 mb-1">Catatan Pelaksanaan & Impak Program</label>
+                    <textarea id="editProgImpact" rows="3" placeholder="Nyatakan rumusan pelaksanaan, impak kepada murid/guru, dan penambahbaikan..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-medium"></textarea>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <button id="btnDeleteProgram" onclick="deleteCurrentProgram()" class="hidden px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold">
+                    Padam Program
+                </button>
+                <div class="flex gap-2 ml-auto">
+                    <button onclick="closeEditProgramModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
+                    <button onclick="saveProgramModalChanges()" class="px-5 py-2.5 rounded-xl brand-bg-primary text-white text-xs font-extrabold shadow-sm">Simpan & Segerak Awan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL PANDUAN PWA iOS / ANDROID ================= -->
+    <div id="pwaGuideModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-slate-900">Pasang Aplikasi ke Skrin Utama</h3>
+                <button onclick="document.getElementById('pwaGuideModal').classList.add('hidden')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-xs text-slate-600">
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                    <div class="font-extrabold text-slate-900">Pengguna iPhone / iPad (Safari):</div>
+                    <p>1. Tekan ikon <strong>Kongsi (Share)</strong> di bahagian bawah pelayar Safari.</p>
+                    <p>2. Tatal ke bawah dan pilih <strong>Add to Home Screen (Tambah ke Skrin Utama)</strong>.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                    <div class="font-extrabold text-slate-900">Pengguna Android (Chrome):</div>
+                    <p>1. Tekan menu <strong>Tiga Titik (&#8942;)</strong> di penjuru atas kanan pelayar Chrome.</p>
+                    <p>2. Pilih <strong>Install App</strong> atau <strong>Add to Home Screen</strong>.</p>
+                </div>
+            </div>
+            <button onclick="document.getElementById('pwaGuideModal').classList.add('hidden')" class="w-full py-2.5 rounded-xl brand-bg-primary text-white text-xs font-extrabold">Faham</button>
+        </div>
+    </div>
+
+    <!-- ================= SKRIP MODUL UTAMA & PENYEGERAKAN CLOUD FIRESTORE ================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Lencana Rasmi SK Seri Chantek (SVG Resolusi Tinggi)
+        const OFFICIAL_BADGE_SVG = `
+            <svg viewBox="0 0 220 240" class="w-full h-full drop-shadow" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="goldRim" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#fde047"/>
+                        <stop offset="50%" stop-color="#ca8a04"/>
+                        <stop offset="100%" stop-color="#fef08a"/>
+                    </linearGradient>
+                </defs>
+                <path d="M25 20 L110 8 L195 20 L195 120 C195 175 110 212 110 212 C110 212 25 175 25 120 Z" fill="url(#goldRim)" stroke="#713f12" stroke-width="3"/>
+                <path d="M32 26 L110 15 L110 110 L32 110 Z" fill="#facc15"/>
+                <path d="M110 15 L188 26 L188 110 L110 110 Z" fill="#15803d"/>
+                <path d="M32 110 L110 110 L110 202 C75 186 32 155 32 118 Z" fill="#15803d"/>
+                <path d="M110 110 L188 110 L188 118 C188 155 145 186 110 202 Z" fill="#facc15"/>
+                <line x1="110" y1="15" x2="110" y2="202" stroke="url(#goldRim)" stroke-width="4"/>
+                <line x1="32" y1="110" x2="188" y2="110" stroke="url(#goldRim)" stroke-width="4"/>
+                <polygon points="62,92 80,92 74,162 68,162" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+                <path d="M71 36 C56 56 58 76 71 88 C84 76 86 56 71 36 Z" fill="#dc2626"/>
+                <path d="M71 52 C64 64 65 76 71 84 C77 76 78 64 71 52 Z" fill="#fef08a"/>
+                <rect x="122" y="56" width="54" height="14" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+                <circle cx="149" cy="63" r="6" fill="#dc2626"/>
+                <path d="M145 68 L138 84 L146 80 L149 86 L152 80 L160 84 L153 68 Z" fill="#dc2626"/>
+                <path d="M120 124 L148 128 L148 156 L120 152 Z" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+                <path d="M176 124 L148 128 L148 156 L176 152 Z" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+                <rect x="124" y="156" width="48" height="15" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="148" y="167" text-anchor="middle" font-size="10" font-weight="900" fill="#0f172a">1953</text>
+                <path d="M44 172 Q110 194 176 172 L172 188 Q110 210 48 188 Z" fill="#334155" stroke="url(#goldRim)" stroke-width="2"/>
+                <text x="110" y="189" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fef08a" letter-spacing="0.6">HIDUP BERBAKTI</text>
+                <path d="M12 204 Q110 232 208 204 L202 228 Q110 252 18 228 Z" fill="#1e293b" stroke="url(#goldRim)" stroke-width="2.5"/>
+                <text x="27" y="218" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fde047">BP</text>
+                <text x="193" y="218" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fde047">JOH</text>
+                <text x="110" y="227" text-anchor="middle" font-size="11.5" font-weight="900" fill="#ffffff" letter-spacing="0.5">S.K. SERI CHANTEK</text>
+            </svg>
+        `;
+
+        const MANDATORY_EVIDENCES = [
+            "Kertas Kerja / Kertas Cadangan Bertandatangan",
+            "Surat Jemputan / Panggilan & Hebahan Rasmi",
+            "Rekod Kehadiran Guru & Murid",
+            "Gambar Aktiviti Beresolusi Tinggi (Min. 4 Keping)",
+            "Instrumen Penilaian / Analisis Impak Program",
+            "Laporan One-Page Report (OPR) & Salinan Resit/LO"
+        ];
+
+        const MASTER_DRIVE_DEFAULT = "https://drive.google.com/drive/folders/1W-vColHujFjaO68xixReFXxbZWdtEWbY?usp=sharing";
+
+        // Data Praset Rasmi 11 Inisiatif SK Seri Chantek 2026 (Status Disember 2026)
+        const DEFAULT_STATE = {
+            schoolInfo: {
+                schoolName: "SK SERI CHANTEK",
+                schoolCode: "JBA0010",
+                mainTitle: "SECHANTEK IGNITE 2026",
+                subtitle: "Cetusan Inovasi, Ledakan Kecemerlangan • Program Reformasi Sekolah Madani",
+                attendanceTarget: ">95.0%",
+                masterDriveUrl: MASTER_DRIVE_DEFAULT
+            },
+            theme: {
+                primary: "#0f172a",
+                secondary: "#1e3a8a",
+                accent: "#f59e0b",
+                darkMode: false,
+                customLogoDataUrl: ""
+            },
+            specialFinance: {
+                os28000: {
+                    code: "OS28000",
+                    title: "Penyelenggaraan & Pembaikan Bilik STEM SeChantek",
+                    allocated: 30000,
+                    spent: 30000
+                },
+                os21000: {
+                    code: "OS21000",
+                    title: "Perbelanjaan Perjalanan Rasmi & Tuntutan Pegawai",
+                    allocated: 0,
+                    spent: 0
+                }
+            },
+            initiatives: [
+                {
+                    id: "step-01",
+                    step: "STEP 01",
+                    name: "SPORTIVA SK SERI CHANTEK 2026",
+                    unit: "SUKAN (Panitia PJPK)",
+                    pillar: "Sahsiah & Kerohanian",
+                    coordinator: "CIKGU HASBUN",
+                    date: "23-27 NOVEMBER 2026",
+                    status: "Selesai",
+                    progress: 100,
+                    os42000: 2729,
+                    os29000: 7142,
+                    spent: 9871,
+                    participants: "Seluruh Murid & Rumah Sukan",
+                    objective: "Mencungkil bakat dan melahirkan atlet yang berdisiplin, berkemahiran serta berketerampilan, di samping membentuk murid yang seimbang dan holistik.",
+                    impact: "Karnival Sukan dengan kerjasama Panitia PJPK 2026 berjaya dilaksanakan dengan penyertaan penuh semua rumah sukan.",
+                    driveUrl: MASTER_DRIVE_DEFAULT,
+                    checklist: [true, true, true, true, true, true],
+                    photos: []
+                },
+                {
+                    id: "step-02",
+                    step: "STEP 02",
+                    name: "Fest AI & Inovasi Digital EduPintar 2026",
+                    unit: "ICT",
+                    pillar: "Pemerkasaan Digital & STEM",
+                    coordinator: "CIKGU NORIZAN",
+                    date: "17 OKT 2026",
+                    status: "Selesai",
+                    progress: 100,
+                    os42000: 4020,
+                    os29000: 1512,
+                    spent: 5532,
+                    participants: "Semua Guru SK Seri Chantek",
+                    objective: "Meningkatkan kompetensi digital dan penguasaan AI guru bagi memperkasa PdP kreatif, berkesan dan inovatif.",
+                    impact: "100% guru berjaya menghasilkan bahan bantu mengajar berasaskan AI generatif.",
+                    driveUrl: MASTER_DRIVE_DEFAULT,
+                    checklist: [true, true, true, true, true, true],
+                    photos: []
+                },
+                {
+                    id: "step-03",
+                    step: "STEP 03",
+                    name: "SAHABAT HADIR MADANI 2026",
+                    unit: "HEM",
+                    pillar: "Kesejahteraan & Kehadiran",
+                    coordinator: "CIKGU JAMSARI",
+                    date: "OGOS - OKT 2026",
+                    status: "Selesai",
+                    progress: 100,
+                    os42000: 4500,
+                    os29000: 0,
+                    spent: 4500,
+                    participants: "Murid & Semua Kelas",
+                    objective: "Meningkatkan kehadiran murid melebihi 95%, mengurangkan keciciran murid berisiko serta memberi pengiktirafan kepada murid dan kelas cemerlang.",
+                    impact: "Purata kehadiran bulanan sekolah berjaya melepasi penanda aras 95.4%.",
+                    driveUrl: MASTER_DRIVE_DEFAULT,
+                    checklist: [true, true, true, true, true, true],
+                    photos: []
+                },
+                {
+                    id: "step-04",
+                    step: "STEP 04",
+                    name: "QUDWAH 2026",
+                    unit: "P. ISLAM",
+                    pillar: "Sahsiah & Kerohanian",
+                    coordinator: "CIKGU SALBIAH",
+                    date: "14 OKTOBER 2026",
+                    status: "Selesai",
+                    progress: 100,
+                    os42000: 4782,
+                    os29000: 0,
+                    spent: 4782,
+                    participants: "Murid Islam SK Seri Chantek",
+                    objective: "Membentuk murid yang berilmu, beriman, beramal, berakhlak mulia serta berketerampilan melalui Pendidikan Islam.",
+                    impact: "Peningkatan penghayatan amalan sahsiah terpuji dan kepimpinan rohani murid.",
+                    driveUrl: MASTER_DRIVE_DEFAULT,
+                    checklist: [true, true, true, true, true, true],
+                    photos: []
+                },
+                {
+                    id: "step-05",
+                    step: "STEP 05",
+                    name: "Jiwa Merdeka MADANI 2026",
+                    unit: "SEJARAH",
+                    pillar: "Sahsiah & Kerohanian",
+                    coordinator: "CIKGU PUSPAWATI",
+                    date: "OGOS / SEPT 2026",
+                    status: "Selesai",
+                    progress: 100,
+                    os42000: 6179,
+                    os29000: 0,
+                    spent: 6179,
+                    participants: "Seluruh Warga Sekolah",
+                    objective: "Memupuk semangat patriotik, perpaduan, kreativiti serta menghargai jasa pejuang kemerdekaan negara.",
+                    impact: "Sambutan Bulan Kebangsaan berlangsung meriah dengan penyertaan penuh semua kelas.",
+                    driveUrl: MASTER_DRIVE_DEFAULT,
+                    checklist: [true, true, true, true, true, true],
+                    photos: []
+                },
+                {
+                    id: "step-06",
+                    step: "STEP 06",
+                    name: "SECHANTEK SAFARI ADVENTURERS",
+                    unit: "HEM",
+                    pillar: "Kesejahteraan & Kehadiran",
+                    coordinator: "CIKGU KAMALIA",
+                    date: "24 NOVEMBER 2026",
+                    status: "Selesai",
+                    progress: 100,
+                    os42000: 5060,
+                    os29000: 768,
+                    spent: 5828,
+                    participants: "Semua Murid & Guru",
+                    objective: "Mewujudkan suasana sekolah yang ceria dan kondusif, memupuk kesejahteraan emosi, kasih sayang, kekitaan serta hubungan positif guru dan murid.",
+                    impact: "Penghayatan Hari Kanak-Kanak & Hari Lahir 2026 berjaya mengeratkan ukhuwah warga sekolah.",
+                    driveUrl: MASTER_DRIVE_DEFAULT,
+                    checklist: [true, true, true, true, true, true],
+                    photos: []
+                },
+                {
+                    id: "step-07",
+                    step: "STEP 07",
+                    name: "Infinity Math Challenge 2026",
+                    unit: "MATEMATIK",
+                    pillar: "Pemerkasaan Digital & STEM",
+                    coordinator: "CIKGU NORAZILAH",
+                    date: "SEPTEMBER 2026",
+                    status: "Selesai",
+                    progress: 100,
+                    os42000: 6566,
+                    os29000: 0,
+                    spent: 6566,
+                    participants: "Murid Tahap 1 & Tahap 2",
+                    objective: "Meningkatkan minat Matematik, kemahiran penyelesaian masalah dan pemikiran kritis serta memupuk kerjasama murid.",
+                    impact: "Karnival Matematik 'Beyond Numbers, Beyond Limits' meningkatkan keyakinan KBAT murid.",
+                    driveUrl: MASTER_DRIVE_DEFAULT,
+                    checklist: [true, true, true, true, true, true],
+                    photos: []
+                },
+                {
+                    id: "step-08",
+                    step: "STEP 08",
+                    name: "QUIZCRAFT TP6",
+                    unit: "B. INGGERIS",
+                    pillar: "Pemerkasaan Digital & STEM",
+                    coordinator: "CIKGU MUIEZAH",
+                    date: "SEPT - OKT 2026",
+                    status: "Selesai",
+                    progress: 100,
+                    os42000: 5560,
+                    os29000: 768,
+                    spent: 6328,
+                    participants: "Murid Tahap 2",
+                    objective: "Meningkatkan kemahiran Bahasa Inggeris, kreativiti, pemikiran kritis dan literasi digital melalui penghasilan kuiz dalam talian secara kolaboratif.",
+                    impact: "Murid berjaya membina dan membentangkan kuiz interaktif Bahasa Inggeris berkualiti TP6.",
+                    driveUrl: MASTER_DRIVE_DEFAULT,
+                    checklist: [true, true, true, true, true, true],
+                    photos: []
+                },
+                {
+                    id: "step-09",
+                    step: "STEP 09",
+                    name: "ASPERASI 2026",
+                    unit: "ASPERASI / KURIKULUM",
+                    pillar: "Kesejahteraan & Kehadiran",
+                    coordinator: "CIKGU HAZLILA",
+                    date: "26 NOVEMBER 2026",
+                    status: "Selesai",
+                    progress: 100,
+                    os42000: 3319,
+                    os29000: 0,
+                    spent: 3319,
+                    participants: "Murid Cemerlang Akademik & Sahsiah",
+                    objective: "Menghargai kecemerlangan murid, meningkatkan motivasi akademik dan kokurikulum serta memupuk kesejahteraan minda, emosi dan sahsiah.",
+                    impact: "Anugerah Kecemerlangan Sekolah Sesi 2026 telah selamat disempurnakan dengan penuh gemilang.",
+                    driveUrl: MASTER_DRIVE_DEFAULT,
+                    checklist: [true, true, true, true, true, true],
+                    photos: []
+                },
+                {
+                    id: "step-10",
+                    step: "STEP 10",
+                    name: "SAINS QUEST",
+                    unit: "SAINS / STEM",
+                    pillar: "Pemerkasaan Digital & STEM",
+                    coordinator: "CIKGU HAZLILA",
+                    date: "20-22 OKTOBER 2026",
+                    status: "Selesai",
+                    progress: 100,
+                    os42000: 6075,
+                    os29000: 3090,
+                    spent: 9165,
+                    participants: "Murid & Kelab STEM",
+                    objective: "Meningkatkan minat STEM, memperkukuh kemahiran PAK-21 serta mengenal pasti bakat murid untuk mewakili sekolah dalam pertandingan STEM.",
+                    impact: "Bengkel Kesedaran ICT Generasi Madani berjaya mencungkil pasukan pelapis STEM sekolah.",
+                    driveUrl: MASTER_DRIVE_DEFAULT,
+                    checklist: [true, true, true, true, true, true],
+                    photos: []
+                },
+                {
+                    id: "step-11",
+                    step: "STEP 11",
+                    name: "PROGRAM PRO-KOMPAS",
+                    unit: "PEMULIHAN",
+                    pillar: "Intervensi & Inklusi",
+                    coordinator: "CIKGU MAHYUN",
+                    date: "22-25 SEPT 2026",
+                    status: "Selesai",
+                    progress: 100,
+                    os42000: 3100,
+                    os29000: 4830,
+                    spent: 7930,
+                    participants: "Guru & Murid Pemulihan / Intervensi",
+                    objective: "Meningkatkan kompetensi guru dalam terapi multisensori, memperkukuh kolaborasi intervensi serta membantu murid meningkatkan fokus, kesediaan belajar, koordinasi motor dan keyakinan diri.",
+                    impact: "Kit terapi multisensori diaplikasikan secara berkesan dalam sesi bimbingan pemulihan.",
+                    driveUrl: MASTER_DRIVE_DEFAULT,
+                    checklist: [true, true, true, true, true, true],
+                    photos: []
+                }
+            ]
+        };
+
+        // ================= KEADAAN APLIKASI =================
+        let appState = structuredClone(DEFAULT_STATE);
+        let isAdminMode = false;
+        let currentTab = 'dashboard';
+        let editingProgramId = null;
+        let deferredPwaPrompt = null;
+
+        // Pemboleh ubah Firestore
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let stateDocRef = null;
+        let isRemoteSyncing = false;
+
+        // ================= PEMBANTU KESELAMATAN DOM =================
+        function setTextSafe(id, text) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+        }
+
+        function formatRM(num) {
+            const val = Number(num || 0);
+            return "RM " + val.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function showToast(msg) {
+            const banner = document.getElementById('toastBanner');
+            const msgEl = document.getElementById('toastMessage');
+            if (!banner || !msgEl) return;
+            msgEl.textContent = msg;
+            banner.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 3200);
+        }
+
+        function updateSyncStatus(status, text) {
+            const dot = document.getElementById('syncDot');
+            const label = document.getElementById('syncStatusText');
+            if (!dot || !label) return;
+            label.textContent = text;
+            dot.className = "w-2 h-2 rounded-full ";
+            if (status === 'online') dot.className += "bg-emerald-500";
+            else if (status === 'saving') dot.className += "bg-blue-500 animate-ping";
+            else dot.className += "bg-amber-500";
+        }
+
+        // ================= INISIALISASI CLOUD FIRESTORE =================
+        async function initCloudFirestore() {
+            try {
+                const cached = localStorage.getItem('sechantek_ignite_2026_cache');
+                if (cached) {
+                    try {
+                        const parsed = JSON.parse(cached);
+                        if (parsed && parsed.initiatives) appState = parsed;
+                    } catch (_) {}
+                }
+
+                // Konfigurasi Rasmi Projek Firebase: sechantek-ignite-2026
+                const DEFAULT_FIREBASE_CONFIG = {
+                    apiKey: "AIzaSyCUpG2vgbXaL2moSegH9nCqmopgWURnxnE",
+                    authDomain: "sechantek-ignite-2026.firebaseapp.com",
+                    projectId: "sechantek-ignite-2026",
+                    storageBucket: "sechantek-ignite-2026.firebasestorage.app",
+                    messagingSenderId: "834128416301",
+                    appId: "1:834128416301:web:a618bc81e371e4481cb2a4"
+                };
+
+                const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+                    ? JSON.parse(__firebase_config)
+                    : DEFAULT_FIREBASE_CONFIG;
+                const appId = typeof __app_id !== 'undefined' ? __app_id : 'sechantek-ignite-2026';
+
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                if (!currentUser) return;
+
+                stateDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'sechantek_ignite_state', 'master_2026');
+
+                onSnapshot(stateDocRef, async (snapshot) => {
+                    if (snapshot.exists()) {
+                        const cloudData = snapshot.data();
+                        if (cloudData && cloudData.payload) {
+                            isRemoteSyncing = true;
+                            appState = JSON.parse(cloudData.payload);
+                            localStorage.setItem('sechantek_ignite_2026_cache', JSON.stringify(appState));
+                            applyThemeAndIdentity();
+                            refreshAllViews();
+                            isRemoteSyncing = false;
+                        }
+                    } else {
+                        await persistStateToCloud(true);
+                    }
+                    updateSyncStatus('online', 'Segerak Real-Time Awan Aktif');
+                }, (err) => {
+                    console.error("Ralat listener Firestore:", err);
+                    updateSyncStatus('local', 'Mod Tempatan (Awan Terputus)');
+                });
+            } catch (error) {
+                console.error("Ralat pemulaan Firebase:", error);
+                updateSyncStatus('local', 'Mod Simpanan Tempatan');
+            }
+        }
+
+        async function persistStateToCloud(silent = false) {
+            localStorage.setItem('sechantek_ignite_2026_cache', JSON.stringify(appState));
+            if (!db || !currentUser || !stateDocRef || isRemoteSyncing) {
+                if (!silent) showToast("Perubahan disimpan secara tempatan.");
+                return;
+            }
+            try {
+                updateSyncStatus('saving', 'Menyimpan ke Awan...');
+                await setDoc(stateDocRef, {
+                    payload: JSON.stringify(appState),
+                    updatedAt: new Date().toISOString()
+                });
+                updateSyncStatus('online', 'Segerak Real-Time Awan Aktif');
+                if (!silent) showToast("Data berjaya disegerakkan secara real-time ke awan!");
+            } catch (e) {
+                console.error("Gagal simpan ke awan:", e);
+                updateSyncStatus('local', 'Ralat Segerak (Disimpan Tempatan)');
+                if (!silent) showToast("Ralat awan, disimpan dalam peranti.");
+            }
+        }
+
+        // ================= LENCANA & TEMA IDENTITI =================
+        function getBadgeHtml() {
+            if (appState.theme && appState.theme.customLogoDataUrl) {
+                return `<img src="${appState.theme.customLogoDataUrl}" alt="Lencana Sekolah" class="w-full h-full object-contain rounded-xl">`;
+            }
+            return OFFICIAL_BADGE_SVG;
+        }
+
+        function applyThemeAndIdentity() {
+            const t = appState.theme || DEFAULT_STATE.theme;
+            const s = appState.schoolInfo || DEFAULT_STATE.schoolInfo;
+
+            document.documentElement.style.setProperty('--brand-primary', t.primary);
+            document.documentElement.style.setProperty('--brand-secondary', t.secondary);
+            document.documentElement.style.setProperty('--brand-accent', t.accent);
+
+            if (t.darkMode) document.body.classList.add('theme-dark');
+            else document.body.classList.remove('theme-dark');
+
+            setTextSafe('headerSchoolCodeBadge', s.schoolCode);
+            setTextSafe('headerSchoolName', s.schoolName);
+            setTextSafe('headerMainTitle', s.mainTitle);
+            setTextSafe('headerSubtitle', s.subtitle);
+
+            const masterUrl = s.masterDriveUrl || MASTER_DRIVE_DEFAULT;
+            const hDrive = document.getElementById('headerDriveLink');
+            const dDriveBtn = document.getElementById('dashboardDriveBtn');
+            if (hDrive) hDrive.href = masterUrl;
+            if (dDriveBtn) dDriveBtn.href = masterUrl;
+            setTextSafe('dashboardDriveUrlDisplay', masterUrl);
+
+            const hBadge = document.getElementById('headerBadgeWrapper');
+            const mBadge = document.getElementById('modalBadgeWrapper');
+            if (hBadge) hBadge.innerHTML = getBadgeHtml();
+            if (mBadge) mBadge.innerHTML = getBadgeHtml();
+        }
+
+        // ================= DWI-MOD: GURU & PENTADBIR (jba0010) =================
+        window.openAdminLoginModal = function () {
+            const modal = document.getElementById('adminLoginModal');
+            const input = document.getElementById('adminPasswordInput');
+            const err = document.getElementById('adminLoginError');
+            if (err) err.classList.add('hidden');
+            if (input) input.value = '';
+            if (modal) modal.classList.remove('hidden');
+            setTimeout(() => input?.focus(), 100);
+        };
+
+        window.closeAdminLoginModal = function () {
+            document.getElementById('adminLoginModal')?.classList.add('hidden');
+        };
+
+        window.verifyAdminLogin = function () {
+            const val = (document.getElementById('adminPasswordInput')?.value || '').trim();
+            if (val === 'jba0010') {
+                isAdminMode = true;
+                closeAdminLoginModal();
+                updateRoleUI();
+                showToast("Mod Pentadbir diaktifkan. Semua bahagian dibuka untuk suntingan.");
+            } else {
+                document.getElementById('adminLoginError')?.classList.remove('hidden');
+            }
+        };
+
+        window.logoutAdminMode = function () {
+            isAdminMode = false;
+            if (currentTab === 'admin') switchTab('dashboard');
+            updateRoleUI();
+            showToast("Kembali ke Mod Guru.");
+        };
+
+        function updateRoleUI() {
+            const badge = document.getElementById('roleStatusBadge');
+            const loginBtn = document.getElementById('btnOpenAdminLogin');
+            const logoutBtn = document.getElementById('btnLogoutAdmin');
+            const adminTabBtn = document.getElementById('tabBtnAdmin');
+            const addInitBtn = document.getElementById('btnAddInitiative');
+
+            if (isAdminMode) {
+                if (badge) {
+                    badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold bg-amber-400 text-slate-950 border border-amber-200 shadow-sm';
+                    badge.innerHTML = `<i data-lucide="shield-check" class="w-3.5 h-3.5"></i> MOD PENTADBIR`;
+                }
+                loginBtn?.classList.add('hidden');
+                logoutBtn?.classList.remove('hidden');
+                adminTabBtn?.classList.remove('hidden');
+                addInitBtn?.classList.remove('hidden');
+                populateAdminFormValues();
+            } else {
+                if (badge) {
+                    badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-white/15 text-white border border-white/25 backdrop-blur-sm';
+                    badge.innerHTML = `<i data-lucide="user-check" class="w-3.5 h-3.5"></i> MOD GURU`;
+                }
+                loginBtn?.classList.remove('hidden');
+                logoutBtn?.classList.add('hidden');
+                adminTabBtn?.classList.add('hidden');
+                addInitBtn?.classList.add('hidden');
+            }
+            refreshAllViews();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // ================= NAVIGASI TAB =================
+        window.switchTab = function (tabName) {
+            if (tabName === 'admin' && !isAdminMode) {
+                openAdminLoginModal();
+                return;
+            }
+            currentTab = tabName;
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`section-${tabName}`)?.classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('brand-bg-primary', 'text-white', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+
+            const activeMap = {
+                dashboard: 'tabBtnDashboard',
+                initiatives: 'tabBtnInitiatives',
+                evidence: 'tabBtnEvidence',
+                finance: 'tabBtnFinance',
+                opr: 'tabBtnOpr',
+                admin: 'tabBtnAdmin'
+            };
+            const activeBtn = document.getElementById(activeMap[tabName]);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+                activeBtn.classList.add('brand-bg-primary', 'text-white', 'shadow-sm');
+            }
+
+            refreshAllViews();
+            if (window.lucide) lucide.createIcons();
+        };
+
+        function populateProgramSelectDropdowns() {
+            const evSel = document.getElementById('evidenceProgramSelect');
+            const oprSel = document.getElementById('oprProgramSelect');
+            const optionsHtml = appState.initiatives.map(item =>
+                `<option value="${item.id}">${item.step}: ${item.name} (${item.unit})</option>`
+            ).join('');
+
+            if (evSel) {
+                const prev = evSel.value;
+                evSel.innerHTML = optionsHtml;
+                if (prev && appState.initiatives.some(i => i.id === prev)) evSel.value = prev;
+            }
+            if (oprSel) {
+                const prev = oprSel.value;
+                oprSel.innerHTML = optionsHtml;
+                if (prev && appState.initiatives.some(i => i.id === prev)) oprSel.value = prev;
+            }
+        }
+
+        function refreshAllViews() {
+            populateProgramSelectDropdowns();
+            renderDashboard();
+            renderInitiativesList();
+            renderEvidenceWorkspace();
+            renderFinanceTable();
+            renderOprPreview();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // ================= TAB 1: PAPAN PEMUKA =================
+        function renderDashboard() {
+            const list = appState.initiatives;
+            const totalPrograms = list.length;
+            const completedCount = list.filter(i => i.status === 'Selesai' || Number(i.progress) === 100).length;
+            const avgProgress = totalPrograms ? Math.round(list.reduce((acc, i) => acc + Number(i.progress || 0), 0) / totalPrograms) : 0;
+
+            setTextSafe('kpiAvgProgress', `${avgProgress}%`);
+            setTextSafe('kpiCompletedCount', `${completedCount} daripada ${totalPrograms} inisiatif selesai`);
+            setTextSafe('kpiAttendanceTarget', appState.schoolInfo.attendanceTarget || '>95.0%');
+
+            const progOs42 = list.reduce((s, i) => s + Number(i.os42000 || 0), 0);
+            const progOs29 = list.reduce((s, i) => s + Number(i.os29000 || 0), 0);
+            const progSpent = list.reduce((s, i) => s + Number(i.spent || 0), 0);
+            const sp28 = Number(appState.specialFinance.os28000.allocated || 0);
+            const sp28Spent = Number(appState.specialFinance.os28000.spent || 0);
+            const sp21 = Number(appState.specialFinance.os21000.allocated || 0);
+            const sp21Spent = Number(appState.specialFinance.os21000.spent || 0);
+
+            const grandTotal = progOs42 + progOs29 + sp28 + sp21;
+            const grandSpent = progSpent + sp28Spent + sp21Spent;
+            const grandPct = grandTotal > 0 ? Math.round((grandSpent / grandTotal) * 100) : 0;
+
+            setTextSafe('kpiTotalSpent', formatRM(grandSpent));
+            setTextSafe('kpiTotalBudgetText', `Daripada peruntukan ${formatRM(grandTotal)} (${grandPct}%)`);
+
+            const totalChecks = totalPrograms * MANDATORY_EVIDENCES.length;
+            const doneChecks = list.reduce((s, i) => s + (i.checklist ? i.checklist.filter(Boolean).length : 0), 0);
+            const totalPhotos = list.reduce((s, i) => s + (i.photos ? i.photos.length : 0), 0);
+            setTextSafe('kpiEvidenceScore', `${doneChecks} / ${totalChecks}`);
+            setTextSafe('kpiPhotoCountText', `${totalPhotos} foto eviden dimuat naik`);
+
+            const pillars = [
+                { name: 'Pemerkasaan Digital & STEM', color: 'bg-blue-600' },
+                { name: 'Kesejahteraan & Kehadiran', color: 'bg-emerald-600' },
+                { name: 'Sahsiah & Kerohanian', color: 'bg-amber-500' },
+                { name: 'Intervensi & Inklusi', color: 'bg-purple-600' }
+            ];
+            const pillarContainer = document.getElementById('pillarProgressContainer');
+            if (pillarContainer) {
+                pillarContainer.innerHTML = pillars.map(p => {
+                    const pItems = list.filter(i => i.pillar === p.name);
+                    const pAvg = pItems.length ? Math.round(pItems.reduce((s, i) => s + Number(i.progress || 0), 0) / pItems.length) : 0;
+                    return `
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1.5">
+                                <span class="text-slate-700">${p.name} (${pItems.length} Program)</span>
+                                <span class="text-slate-900">${pAvg}%</span>
+                            </div>
+                            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="${p.color} h-full rounded-full transition-all duration-500" style="width: ${pAvg}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const timelineEl = document.getElementById('dashboardTimelineContainer');
+            if (timelineEl) {
+                timelineEl.innerHTML = list.map(item => {
+                    const isDone = item.status === 'Selesai' || Number(item.progress) === 100;
+                    const badgeClass = isDone
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : item.status === 'Sedang Berjalan'
+                            ? 'bg-blue-100 text-blue-800'
+                            : 'bg-amber-100 text-amber-800';
+                    const checksDone = item.checklist ? item.checklist.filter(Boolean).length : 0;
+                    return `
+                        <div onclick="jumpToEvidence('${item.id}')" class="cursor-pointer p-4 rounded-2xl border border-slate-200 hover:border-blue-400 bg-slate-50/70 hover:bg-white transition flex flex-col justify-between gap-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-black px-2 py-0.5 rounded bg-slate-900 text-white">${item.step}</span>
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${badgeClass}">${item.status} (${item.progress}%)</span>
+                            </div>
+                            <div>
+                                <div class="text-xs font-extrabold text-slate-900 line-clamp-1">${item.name}</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">${item.unit} &bull; ${item.coordinator}</div>
+                            </div>
+                            <div class="flex items-center justify-between text-[11px] text-slate-600 pt-2 border-t border-slate-200/70">
+                                <span><i data-lucide="calendar" class="w-3 h-3 inline mr-1"></i>${item.date}</span>
+                                <span class="font-bold text-slate-800">Eviden: ${checksDone}/6</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        window.jumpToEvidence = function (id) {
+            switchTab('evidence');
+            const sel = document.getElementById('evidenceProgramSelect');
+            if (sel) {
+                sel.value = id;
+                renderEvidenceWorkspace();
+            }
+        };
+
+        window.copyMasterDriveUrl = function () {
+            const url = appState.schoolInfo.masterDriveUrl || MASTER_DRIVE_DEFAULT;
+            const temp = document.createElement('input');
+            temp.value = url;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast("Pautan Google Drive utama disalin!");
+        };
+
+        // ================= TAB 2: SENARAI 11 INISIATIF & MODAL =================
+        window.renderInitiativesList = function () {
+            const container = document.getElementById('initiativesGrid');
+            if (!container) return;
+
+            const search = (document.getElementById('searchInitiativeInput')?.value || '').toLowerCase();
+            const pillarFilter = document.getElementById('filterPillarSelect')?.value || 'ALL';
+            const statusFilter = document.getElementById('filterStatusSelect')?.value || 'ALL';
+
+            const filtered = appState.initiatives.filter(item => {
+                const matchSearch = item.name.toLowerCase().includes(search) ||
+                    item.unit.toLowerCase().includes(search) ||
+                    item.coordinator.toLowerCase().includes(search) ||
+                    item.step.toLowerCase().includes(search);
+                const matchPillar = pillarFilter === 'ALL' || item.pillar === pillarFilter;
+                const matchStatus = statusFilter === 'ALL' || item.status === statusFilter;
+                return matchSearch && matchPillar && matchStatus;
+            });
+
+            if (!filtered.length) {
+                container.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-xs text-slate-500 border border-slate-200">Tiada program sepadan dengan carian anda.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const totalBudget = Number(item.os42000 || 0) + Number(item.os29000 || 0);
+                const checksDone = item.checklist ? item.checklist.filter(Boolean).length : 0;
+                const isDone = item.status === 'Selesai' || Number(item.progress) === 100;
+                return `
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between gap-4">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg brand-bg-primary text-white text-[11px] font-black">${item.step}</span>
+                                    <span class="text-[11px] font-bold text-slate-500">${item.pillar}</span>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${isDone ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                                    ${item.status}
+                                </span>
+                            </div>
+                            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${item.name}</h3>
+                            <p class="text-xs text-slate-600 line-clamp-2">${item.objective}</p>
+                            <div class="grid grid-cols-2 gap-2 pt-1 text-[11px]">
+                                <div class="p-2 rounded-xl bg-slate-50 border border-slate-100">
+                                    <span class="text-slate-400 block">Unit & Penyelaras</span>
+                                    <span class="font-bold text-slate-800">${item.unit} &bull; ${item.coordinator}</span>
+                                </div>
+                                <div class="p-2 rounded-xl bg-slate-50 border border-slate-100">
+                                    <span class="text-slate-400 block">Tarikh & Peruntukan</span>
+                                    <span class="font-bold text-slate-800">${item.date} &bull; ${formatRM(totalBudget)}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 pt-2 border-t border-slate-100">
+                            <div>
+                                <div class="flex justify-between text-[11px] font-bold mb-1">
+                                    <span class="text-slate-500">Kemajuan Pelaksanaan</span>
+                                    <span class="text-slate-900">${item.progress}% (Eviden ${checksDone}/6)</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="${isDone ? 'bg-emerald-500' : 'bg-blue-600'} h-full rounded-full" style="width: ${item.progress}%"></div>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="openEditProgramModal('${item.id}')" class="flex-1 py-2 px-3 rounded-xl brand-bg-primary text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 hover:opacity-95">
+                                    <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Kemaskini Laporan
+                                </button>
+                                <button onclick="jumpToEvidence('${item.id}')" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold inline-flex items-center justify-center gap-1.5">
+                                    <i data-lucide="camera" class="w-3.5 h-3.5"></i> Eviden
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        window.openEditProgramModal = function (id) {
+            const item = appState.initiatives.find(i => i.id === id);
+            if (!item) return;
+            editingProgramId = id;
+
+            setTextSafe('editModalStepBadge', item.step);
+            setTextSafe('editModalTitle', `Kemaskini: ${item.name}`);
+
+            document.getElementById('editProgName').value = item.name;
+            document.getElementById('editProgUnit').value = item.unit;
+            document.getElementById('editProgCoordinator').value = item.coordinator;
+            document.getElementById('editProgDate').value = item.date;
+            document.getElementById('editProgStatus').value = item.status;
+            document.getElementById('editProgProgress').value = item.progress;
+            setTextSafe('editProgProgressLabel', `${item.progress}%`);
+            document.getElementById('editProgPillar').value = item.pillar;
+            document.getElementById('editProgOs42').value = item.os42000;
+            document.getElementById('editProgOs29').value = item.os29000;
+            document.getElementById('editProgSpent').value = item.spent;
+            document.getElementById('editProgParticipants').value = item.participants || '';
+            document.getElementById('editProgObjective').value = item.objective || '';
+            document.getElementById('editProgImpact').value = item.impact || '';
+
+            const adminFields = document.getElementById('adminOnlyProgramFields');
+            const delBtn = document.getElementById('btnDeleteProgram');
+            if (isAdminMode) {
+                adminFields?.classList.remove('hidden');
+                delBtn?.classList.remove('hidden');
+            } else {
+                adminFields?.classList.add('hidden');
+                delBtn?.classList.add('hidden');
+            }
+
+            document.getElementById('editProgramModal')?.classList.remove('hidden');
+        };
+
+        window.openNewInitiativeModal = function () {
+            if (!isAdminMode) return;
+            const nextNum = appState.initiatives.length + 1;
+            const stepStr = `STEP ${String(nextNum).padStart(2, '0')}`;
+            const newItem = {
+                id: `step-${Date.now()}`,
+                step: stepStr,
+                name: "Inisiatif Baharu SK Seri Chantek",
+                unit: "UNIT / PANITIA",
+                pillar: "Pemerkasaan Digital & STEM",
+                coordinator: "NAMA GURU",
+                date: "DISEMBER 2026",
+                status: "Belum Mula",
+                progress: 0,
+                os42000: 0,
+                os29000: 0,
+                spent: 0,
+                participants: "Semua Murid",
+                objective: "Objektif strategik program.",
+                impact: "",
+                driveUrl: appState.schoolInfo.masterDriveUrl || MASTER_DRIVE_DEFAULT,
+                checklist: [false, false, false, false, false, false],
+                photos: []
+            };
+            appState.initiatives.push(newItem);
+            persistStateToCloud(true);
+            refreshAllViews();
+            openEditProgramModal(newItem.id);
+        };
+
+        window.closeEditProgramModal = function () {
+            document.getElementById('editProgramModal')?.classList.add('hidden');
+            editingProgramId = null;
+        };
+
+        window.saveProgramModalChanges = function () {
+            const idx = appState.initiatives.findIndex(i => i.id === editingProgramId);
+            if (idx === -1) return;
+
+            const item = appState.initiatives[idx];
+            item.name = document.getElementById('editProgName').value.trim() || item.name;
+            item.unit = document.getElementById('editProgUnit').value.trim() || item.unit;
+            item.coordinator = document.getElementById('editProgCoordinator').value.trim() || item.coordinator;
+            item.date = document.getElementById('editProgDate').value.trim() || item.date;
+            item.status = document.getElementById('editProgStatus').value;
+            item.progress = Number(document.getElementById('editProgProgress').value || 0);
+            if (item.progress === 100) item.status = 'Selesai';
+            item.spent = Number(document.getElementById('editProgSpent').value || 0);
+            item.participants = document.getElementById('editProgParticipants').value.trim();
+            item.objective = document.getElementById('editProgObjective').value.trim();
+            item.impact = document.getElementById('editProgImpact').value.trim();
+
+            if (isAdminMode) {
+                item.pillar = document.getElementById('editProgPillar').value;
+                item.os42000 = Number(document.getElementById('editProgOs42').value || 0);
+                item.os29000 = Number(document.getElementById('editProgOs29').value || 0);
+            }
+
+            closeEditProgramModal();
+            refreshAllViews();
+            persistStateToCloud();
+        };
+
+        window.deleteCurrentProgram = function () {
+            if (!isAdminMode || !editingProgramId) return;
+            appState.initiatives = appState.initiatives.filter(i => i.id !== editingProgramId);
+            closeEditProgramModal();
+            refreshAllViews();
+            persistStateToCloud();
+        };
+
+        // ================= TAB 3: RUANG KERJA EVIDEN & FOTO =================
+        window.renderEvidenceWorkspace = function () {
+            const container = document.getElementById('evidenceWorkspaceContainer');
+            const sel = document.getElementById('evidenceProgramSelect');
+            if (!container || !sel || !appState.initiatives.length) return;
+
+            const item = appState.initiatives.find(i => i.id === sel.value) || appState.initiatives[0];
+            if (!item) return;
+
+            if (!Array.isArray(item.checklist) || item.checklist.length !== MANDATORY_EVIDENCES.length) {
+                item.checklist = [false, false, false, false, false, false];
+            }
+            if (!Array.isArray(item.photos)) item.photos = [];
+
+            const checksDone = item.checklist.filter(Boolean).length;
+
+            container.innerHTML = `
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold text-slate-900">Senarai Semak 6 Eviden Wajib</h3>
+                        <span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold">${checksDone} / 6</span>
+                    </div>
+                    <div class="space-y-2.5">
+                        ${MANDATORY_EVIDENCES.map((label, idx) => `
+                            <label class="flex items-start gap-3 p-3 rounded-xl border ${item.checklist[idx] ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200'} cursor-pointer transition">
+                                <input type="checkbox" ${item.checklist[idx] ? 'checked' : ''} onchange="toggleEvidenceCheck('${item.id}', ${idx}, this.checked)"
+                                       class="mt-0.5 w-4 h-4 rounded accent-emerald-600">
+                                <span class="text-xs font-semibold ${item.checklist[idx] ? 'text-emerald-950' : 'text-slate-700'}">${label}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 space-y-5">
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] font-black text-blue-700 uppercase">${item.step} &bull; ${item.unit}</span>
+                                <h3 class="text-base font-extrabold text-slate-900">${item.name}</h3>
+                            </div>
+                            <a href="${item.driveUrl || appState.schoolInfo.masterDriveUrl}" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                                <i data-lucide="folder-open" class="w-4 h-4"></i> Buka Folder Google Drive
+                            </a>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div>
+                                <label class="block font-bold text-slate-600 mb-1">Pautan Subfolder Drive / Video Eviden</label>
+                                <input id="evDriveInput_${item.id}" type="url" value="${item.driveUrl || appState.schoolInfo.masterDriveUrl}"
+                                       class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-mono text-xs">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-600 mb-1">Peratus Kemajuan Semasa (%)</label>
+                                <input id="evProgInput_${item.id}" type="number" min="0" max="100" value="${item.progress}"
+                                       class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-bold">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block font-bold text-slate-600 mb-1">Rumusan Pelaksanaan & Impak (Dipaparkan dalam OPR)</label>
+                                <textarea id="evImpactInput_${item.id}" rows="3" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-medium">${item.impact || ''}</textarea>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button onclick="saveEvidenceDetails('${item.id}')" class="px-4 py-2 rounded-xl brand-bg-primary text-white text-xs font-extrabold inline-flex items-center gap-1.5">
+                                <i data-lucide="cloud-upload" class="w-4 h-4"></i> Simpan Eviden & Segerak Awan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-sm font-extrabold text-slate-900">Galeri Foto Eviden (Cetakan OPR)</h3>
+                                <p class="text-[11px] text-slate-500">Muat naik sehingga 4 foto aktiviti daripada telefon anda (dimampatkan automatik untuk awan).</p>
+                            </div>
+                            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm">
+                                <i data-lucide="camera" class="w-4 h-4"></i>
+                                <span>Muat Naik Foto</span>
+                                <input type="file" accept="image/*" multiple onchange="handleEvidencePhotoUpload('${item.id}', event)" class="hidden">
+                            </label>
+                        </div>
+
+                        ${item.photos.length ? `
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                ${item.photos.map((src, pIdx) => `
+                                    <div class="relative group rounded-xl overflow-hidden border border-slate-200 aspect-video bg-slate-100">
+                                        <img src="${src}" alt="Eviden ${pIdx + 1}" class="w-full h-full object-cover">
+                                        <button onclick="removeEvidencePhoto('${item.id}', ${pIdx})"
+                                                class="absolute top-1.5 right-1.5 p-1 rounded-lg bg-rose-600 text-white opacity-90 hover:opacity-100 shadow">
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : `
+                            <div class="p-6 rounded-2xl border-2 border-dashed border-slate-200 text-center text-xs text-slate-400">
+                                Belum ada foto dimuat naik. Klik butang <strong>Muat Naik Foto</strong> di atas untuk menambah gambar aktiviti.
+                            </div>
+                        `}
+                    </div>
+                </div>
+            `;
+            if (window.lucide) lucide.createIcons();
+        };
+
+        window.toggleEvidenceCheck = function (progId, checkIdx, checked) {
+            const item = appState.initiatives.find(i => i.id === progId);
+            if (!item) return;
+            item.checklist[checkIdx] = checked;
+            refreshAllViews();
+            persistStateToCloud();
+        };
+
+        window.saveEvidenceDetails = function (progId) {
+            const item = appState.initiatives.find(i => i.id === progId);
+            if (!item) return;
+            const dVal = document.getElementById(`evDriveInput_${progId}`)?.value.trim();
+            const pVal = Number(document.getElementById(`evProgInput_${progId}`)?.value || 0);
+            const iVal = document.getElementById(`evImpactInput_${progId}`)?.value.trim();
+
+            if (dVal) item.driveUrl = dVal;
+            item.progress = Math.max(0, Math.min(100, pVal));
+            if (item.progress === 100) item.status = 'Selesai';
+            item.impact = iVal;
+
+            refreshAllViews();
+            persistStateToCloud();
+        };
+
+        window.handleEvidencePhotoUpload = function (progId, event) {
+            const item = appState.initiatives.find(i => i.id === progId);
+            const files = Array.from(event.target.files || []);
+            if (!item || !files.length) return;
+
+            const remainingSlots = 4 - item.photos.length;
+            if (remainingSlots <= 0) {
+                showToast("Maksimum 4 foto OPR dibenarkan bagi setiap program.");
+                return;
+            }
+
+            const toProcess = files.slice(0, remainingSlots);
+            let processedCount = 0;
+
+            toProcess.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const img = new Image();
+                    img.onload = function () {
+                        const canvas = document.createElement('canvas');
+                        const maxWidth = 520;
+                        const scale = Math.min(1, maxWidth / img.width);
+                        canvas.width = img.width * scale;
+                        canvas.height = img.height * scale;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        const compressed = canvas.toDataURL('image/jpeg', 0.68);
+                        item.photos.push(compressed);
+                        processedCount++;
+                        if (processedCount === toProcess.length) {
+                            item.checklist[3] = true;
+                            refreshAllViews();
+                            persistStateToCloud();
+                        }
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        };
+
+        window.removeEvidencePhoto = function (progId, photoIdx) {
+            const item = appState.initiatives.find(i => i.id === progId);
+            if (!item) return;
+            item.photos.splice(photoIdx, 1);
+            refreshAllViews();
+            persistStateToCloud();
+        };
+
+        // ================= TAB 4: KEWANGAN & KOD OBJEK =================
+        function renderFinanceTable() {
+            const tbody = document.getElementById('financeTableBody');
+            if (!tbody) return;
+
+            const list = appState.initiatives;
+            const sum42 = list.reduce((s, i) => s + Number(i.os42000 || 0), 0);
+            const sum29 = list.reduce((s, i) => s + Number(i.os29000 || 0), 0);
+            const sumProgSpent = list.reduce((s, i) => s + Number(i.spent || 0), 0);
+
+            const sp28 = appState.specialFinance.os28000;
+            const sp21 = appState.specialFinance.os21000;
+            const totalAll = sum42 + sum29 + Number(sp28.allocated || 0) + Number(sp21.allocated || 0);
+
+            setTextSafe('finTotalAll', formatRM(totalAll));
+            setTextSafe('finOs42Total', formatRM(sum42));
+            setTextSafe('finOs28Total', formatRM(sp28.allocated));
+            setTextSafe('finOs29Total', formatRM(sum29));
+            setTextSafe('finOs21Total', formatRM(sp21.allocated));
+
+            const badge = document.getElementById('financeModeBadge');
+            if (badge) {
+                if (isAdminMode) {
+                    badge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300';
+                    badge.textContent = 'Mod Pentadbir: Suntingan Kewangan Aktif';
+                } else {
+                    badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600';
+                    badge.textContent = 'Mod Paparan Sahaja (Log masuk Pentadbir untuk ubah)';
+                }
+            }
+
+            const specialContainer = document.getElementById('specialFinanceContainer');
+            if (specialContainer) {
+                specialContainer.innerHTML = ['os28000', 'os21000'].map(key => {
+                    const obj = appState.specialFinance[key];
+                    const bal = Number(obj.allocated || 0) - Number(obj.spent || 0);
+                    return `
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-xs font-black">${obj.code}</span>
+                                <span class="text-xs font-bold text-slate-500">Baki: ${formatRM(bal)}</span>
+                            </div>
+                            <div class="text-xs font-extrabold text-slate-900">${obj.title}</div>
+                            ${isAdminMode ? `
+                                <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-500">Peruntukan (RM)</label>
+                                        <input type="number" step="0.01" value="${obj.allocated}" onchange="updateSpecialFinance('${key}', 'allocated', this.value)"
+                                               class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-500">Belanja Sebenar (RM)</label>
+                                        <input type="number" step="0.01" value="${obj.spent}" onchange="updateSpecialFinance('${key}', 'spent', this.value)"
+                                               class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold">
+                                    </div>
+                                </div>
+                            ` : `
+                                <div class="flex justify-between text-xs pt-1 border-t border-slate-200">
+                                    <span>Peruntukan: <strong>${formatRM(obj.allocated)}</strong></span>
+                                    <span>Belanja: <strong class="text-emerald-700">${formatRM(obj.spent)}</strong></span>
+                                </div>
+                            `}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            tbody.innerHTML = list.map(item => {
+                const subTotal = Number(item.os42000 || 0) + Number(item.os29000 || 0);
+                const bal = subTotal - Number(item.spent || 0);
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="p-3.5">
+                            <span class="font-black text-slate-900">${item.step}</span> &bull; <span class="font-bold text-slate-800">${item.name}</span>
+                        </td>
+                        <td class="p-3.5 text-slate-600 font-medium">${item.unit} (${item.coordinator})</td>
+                        <td class="p-3.5 text-right font-semibold">${formatRM(item.os42000)}</td>
+                        <td class="p-3.5 text-right font-semibold">${formatRM(item.os29000)}</td>
+                        <td class="p-3.5 text-right font-extrabold text-slate-900">${formatRM(subTotal)}</td>
+                        <td class="p-3.5 text-right font-bold text-emerald-700">
+                            ${isAdminMode ? `
+                                <input type="number" step="0.01" value="${item.spent}" onchange="updateProgramSpentInline('${item.id}', this.value)"
+                                       class="w-24 px-2 py-1 text-right rounded border border-slate-300 font-bold text-xs">
+                            ` : formatRM(item.spent)}
+                        </td>
+                        <td class="p-3.5 text-right font-bold ${bal < 0 ? 'text-rose-600' : 'text-slate-700'}">${formatRM(bal)}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            setTextSafe('finFootOs42', formatRM(sum42));
+            setTextSafe('finFootOs29', formatRM(sum29));
+            setTextSafe('finFootTotal', formatRM(sum42 + sum29));
+            setTextSafe('finFootSpent', formatRM(sumProgSpent));
+            setTextSafe('finFootBalance', formatRM((sum42 + sum29) - sumProgSpent));
+        }
+
+        window.updateSpecialFinance = function (key, field, val) {
+            if (!isAdminMode) return;
+            appState.specialFinance[key][field] = Number(val || 0);
+            refreshAllViews();
+            persistStateToCloud();
+        };
+
+        window.updateProgramSpentInline = function (id, val) {
+            if (!isAdminMode) return;
+            const item = appState.initiatives.find(i => i.id === id);
+            if (!item) return;
+            item.spent = Number(val || 0);
+            refreshAllViews();
+            persistStateToCloud();
+        };
+
+        // ================= TAB 5: PENJANA LAPORAN OPR =================
+        window.handleOprProgramChange = function (selectedId) {
+            const oprSelect = document.getElementById('oprProgramSelect');
+            if (oprSelect && selectedId) {
+                oprSelect.value = selectedId;
+            }
+            const evSelect = document.getElementById('evidenceProgramSelect');
+            if (evSelect && selectedId && appState.initiatives.some(i => i.id === selectedId)) {
+                evSelect.value = selectedId;
+            }
+            window.renderOprPreview();
+        };
+
+        window.renderOprPreview = function () {
+            const oprSelect = document.getElementById('oprProgramSelect');
+            const oprSheet = document.getElementById('oprPrintSheet');
+            if (!oprSelect || !oprSheet || !appState.initiatives.length) return;
+
+            const selectedId = oprSelect.value || appState.initiatives[0].id;
+            const item = appState.initiatives.find(i => i.id === selectedId) || appState.initiatives[0];
+            if (!item) return;
+
+            if (oprSelect.value !== item.id) {
+                oprSelect.value = item.id;
+            }
+
+            const totalBudget = Number(item.os42000 || 0) + Number(item.os29000 || 0);
+            const photos = Array.isArray(item.photos) ? item.photos : [];
+            const checksDone = Array.isArray(item.checklist) ? item.checklist.filter(Boolean).length : 0;
+
+            oprSheet.innerHTML = `
+                <div class="flex items-center gap-4 border-b-2 border-slate-900 pb-4 mb-5">
+                    <div class="w-16 h-16 shrink-0">${getBadgeHtml()}</div>
+                    <div class="flex-1">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-600">KEMENTERIAN PENDIDIKAN MALAYSIA</div>
+                        <h2 class="text-lg font-black uppercase text-slate-900">${appState.schoolInfo.schoolName} (${appState.schoolInfo.schoolCode})</h2>
+                        <p class="text-xs font-semibold text-slate-600">83500 PARIT SULONG, BATU PAHAT, JOHOR DARUL TA'ZIM &bull; MOTO: HIDUP BERBAKTI</p>
+                        <div class="mt-1 inline-block px-2.5 py-0.5 bg-slate-900 text-white text-[11px] font-extrabold uppercase">
+                            ONE-PAGE REPORT (OPR) &bull; ${appState.schoolInfo.mainTitle} &bull; ${item.step}
+                        </div>
+                    </div>
+                </div>
+
+                <table class="w-full border-collapse border border-slate-400 text-xs mb-5">
+                    <tr>
+                        <td class="border border-slate-400 bg-slate-100 p-2.5 font-extrabold w-1/3">NAMA PROGRAM / INISIATIF</td>
+                        <td class="border border-slate-400 p-2.5 font-black uppercase">${item.step}: ${item.name}</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-400 bg-slate-100 p-2.5 font-extrabold">TERAS STRATEGIK</td>
+                        <td class="border border-slate-400 p-2.5 font-semibold">${item.pillar}</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-400 bg-slate-100 p-2.5 font-extrabold">UNIT / PANITIA & PENYELARAS</td>
+                        <td class="border border-slate-400 p-2.5 font-semibold">${item.unit} &mdash; ${item.coordinator}</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-400 bg-slate-100 p-2.5 font-extrabold">TARIKH PELAKSANAAN & STATUS</td>
+                        <td class="border border-slate-400 p-2.5 font-semibold">${item.date} (${item.status} &mdash; ${item.progress}% | Audit Eviden: ${checksDone}/6)</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-400 bg-slate-100 p-2.5 font-extrabold">KUMPULAN SASARAN / KEHADIRAN</td>
+                        <td class="border border-slate-400 p-2.5 font-semibold">${item.participants || 'Warga SK Seri Chantek'}</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-400 bg-slate-100 p-2.5 font-extrabold">PERUNTUKAN & PERBELANJAAN</td>
+                        <td class="border border-slate-400 p-2.5 font-semibold">
+                            Peruntukan: <strong>${formatRM(totalBudget)}</strong> (OS42000: ${formatRM(item.os42000)} | OS29000: ${formatRM(item.os29000)}) &bull; Belanja Sebenar: <strong>${formatRM(item.spent)}</strong>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-400 bg-slate-100 p-2.5 font-extrabold">OBJEKTIF TERAS</td>
+                        <td class="border border-slate-400 p-2.5 leading-relaxed">${item.objective}</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-400 bg-slate-100 p-2.5 font-extrabold">RUMUSAN & IMPAK PROGRAM</td>
+                        <td class="border border-slate-400 p-2.5 leading-relaxed">${item.impact || 'Program dilaksanakan dengan lancar mengikut perancangan strategik sekolah.'}</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-400 bg-slate-100 p-2.5 font-extrabold">REPOSITORI EVIDEN DIGITAL</td>
+                        <td class="border border-slate-400 p-2.5 font-mono text-[11px] text-blue-800 break-all">${item.driveUrl || appState.schoolInfo.masterDriveUrl}</td>
+                    </tr>
+                </table>
+
+                <div class="mb-6">
+                    <div class="text-xs font-extrabold uppercase bg-slate-100 border border-slate-400 px-3 py-1.5 mb-2">DOKUMENTASI BERGAMBAR AKTIVITI (${item.step})</div>
+                    ${photos.length ? `
+                        <div class="grid grid-cols-2 gap-3">
+                            ${photos.map((src, i) => `
+                                <div class="border border-slate-300 rounded-lg overflow-hidden aspect-video bg-slate-50">
+                                    <img src="${src}" alt="Gambar ${i + 1}" class="w-full h-full object-cover">
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : `
+                        <div class="border border-dashed border-slate-400 rounded-lg p-6 text-center text-xs text-slate-500">
+                            (Tiada foto dimuat naik bagi <strong>${item.name}</strong>. Sila muat naik foto aktiviti di tab <strong>Ruang Kerja Eviden</strong> untuk paparan bergambar automatik dalam cetakan OPR ini)
+                        </div>
+                    `}
+                </div>
+
+                <div class="grid grid-cols-2 gap-8 pt-6 text-xs">
+                    <div>
+                        <p class="font-semibold mb-10">Disediakan oleh:</p>
+                        <div class="border-t border-slate-800 pt-1 font-extrabold uppercase">${item.coordinator}</div>
+                        <div class="text-slate-600">Penyelaras ${item.name}</div>
+                    </div>
+                    <div>
+                        <p class="font-semibold mb-10">Disahkan oleh:</p>
+                        <div class="border-t border-slate-800 pt-1 font-extrabold uppercase">GURU BESAR</div>
+                        <div class="text-slate-600">${appState.schoolInfo.schoolName} (${appState.schoolInfo.schoolCode})</div>
+                    </div>
+                </div>
+            `;
+        };
+
+        // ================= TAB 6: KAWALAN INDUK PENTADBIR =================
+        function populateAdminFormValues() {
+            const s = appState.schoolInfo || DEFAULT_STATE.schoolInfo;
+            const elName = document.getElementById('adminSchoolName');
+            const elCode = document.getElementById('adminSchoolCode');
+            const elTarget = document.getElementById('adminAttendanceTarget');
+            const elTitle = document.getElementById('adminMainTitle');
+            const elSub = document.getElementById('adminSubtitle');
+            const elDrive = document.getElementById('adminMasterDrive');
+
+            if (elName) elName.value = s.schoolName || '';
+            if (elCode) elCode.value = s.schoolCode || '';
+            if (elTarget) elTarget.value = s.attendanceTarget || '';
+            if (elTitle) elTitle.value = s.mainTitle || '';
+            if (elSub) elSub.value = s.subtitle || '';
+            if (elDrive) elDrive.value = s.masterDriveUrl || '';
+        }
+
+        window.saveAdminSchoolInfo = function () {
+            if (!isAdminMode) return;
+            appState.schoolInfo.schoolName = document.getElementById('adminSchoolName')?.value.trim() || appState.schoolInfo.schoolName;
+            appState.schoolInfo.schoolCode = document.getElementById('adminSchoolCode')?.value.trim() || appState.schoolInfo.schoolCode;
+            appState.schoolInfo.attendanceTarget = document.getElementById('adminAttendanceTarget')?.value.trim() || appState.schoolInfo.attendanceTarget;
+            appState.schoolInfo.mainTitle = document.getElementById('adminMainTitle')?.value.trim() || appState.schoolInfo.mainTitle;
+            appState.schoolInfo.subtitle = document.getElementById('adminSubtitle')?.value.trim() || appState.schoolInfo.subtitle;
+            appState.schoolInfo.masterDriveUrl = document.getElementById('adminMasterDrive')?.value.trim() || appState.schoolInfo.masterDriveUrl;
+
+            applyThemeAndIdentity();
+            refreshAllViews();
+            persistStateToCloud();
+        };
+
+        window.setPresetTheme = function (primary, secondary, accent) {
+            if (!isAdminMode) return;
+            appState.theme.primary = primary;
+            appState.theme.secondary = secondary;
+            appState.theme.accent = accent;
+            applyThemeAndIdentity();
+            persistStateToCloud();
+        };
+
+        window.toggleDarkMode = function () {
+            if (!isAdminMode) return;
+            appState.theme.darkMode = !appState.theme.darkMode;
+            applyThemeAndIdentity();
+            persistStateToCloud();
+        };
+
+        window.handleCustomLogoUpload = function (event) {
+            if (!isAdminMode) return;
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                appState.theme.customLogoDataUrl = e.target.result;
+                applyThemeAndIdentity();
+                refreshAllViews();
+                persistStateToCloud();
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.resetDefaultLogo = function () {
+            if (!isAdminMode) return;
+            appState.theme.customLogoDataUrl = "";
+            applyThemeAndIdentity();
+            refreshAllViews();
+            persistStateToCloud();
+        };
+
+        window.exportBackupJson = function () {
+            const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `SECHANTEK_IGNITE_2026_BACKUP_${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("Fail sandaran JSON berjaya dimuat turun.");
+        };
+
+        window.resetAllFactoryData = function () {
+            if (!isAdminMode) return;
+            appState = structuredClone(DEFAULT_STATE);
+            applyThemeAndIdentity();
+            populateAdminFormValues();
+            refreshAllViews();
+            persistStateToCloud();
+            showToast("Semua data telah dipulihkan kepada tetapan asal 2026.");
+        };
+
+        // ================= SOKONGAN PWA (iOS & ANDROID) =================
+        function setupPwaSupport() {
+            try {
+                const svgBlob = new Blob([OFFICIAL_BADGE_SVG], { type: 'image/svg+xml;charset=utf-8' });
+                const svgUrl = URL.createObjectURL(svgBlob);
+                const img = new Image();
+                img.onload = function () {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 512;
+                    canvas.height = 512;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#0f172a';
+                    ctx.fillRect(0, 0, 512, 512);
+                    ctx.drawImage(img, 56, 36, 400, 440);
+                    const pngIcon = canvas.toDataURL('image/png');
+
+                    const appleIcon = document.getElementById('appleTouchIcon');
+                    if (appleIcon) appleIcon.href = pngIcon;
+
+                    const manifestObj = {
+                        name: "SECHANTEK IGNITE 2026 - SK Seri Chantek",
+                        short_name: "SECHANTEK 26",
+                        description: "Sistem Pemantauan & Eviden Program Reformasi Sekolah Madani 2026 SK Seri Chantek",
+                        start_url: window.location.href,
+                        display: "standalone",
+                        background_color: "#0f172a",
+                        theme_color: "#0f172a",
+                        icons: [
+                            { src: pngIcon, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+                        ]
+                    };
+                    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                    const manifestLink = document.getElementById('dynamicManifest');
+                    if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
+                    URL.revokeObjectURL(svgUrl);
+                };
+                img.src = svgUrl;
+
+                if ('serviceWorker' in navigator && location.protocol === 'https:') {
+                    const swCode = `
+                        self.addEventListener('install', e => self.skipWaiting());
+                        self.addEventListener('activate', e => self.clients.claim());
+                        self.addEventListener('fetch', e => {
+                            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+                        });
+                    `;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+                }
+            } catch (_) {}
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPwaPrompt = e;
+        });
+
+        window.triggerPwaInstall = async function () {
+            if (deferredPwaPrompt) {
+                deferredPwaPrompt.prompt();
+                await deferredPwaPrompt.userChoice;
+                deferredPwaPrompt = null;
+            } else {
+                document.getElementById('pwaGuideModal')?.classList.remove('hidden');
+            }
+        };
+
+        // ================= PEMULAAN APLIKASI =================
+        function bootApp() {
+            applyThemeAndIdentity();
+            updateRoleUI();
+            setupPwaSupport();
+            initCloudFirestore();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootApp);
+        } else {
+            bootApp();
+        }
+    </script>
+</body>
+</html>
